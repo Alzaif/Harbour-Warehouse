@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "rootDir": ".",
+    "baseUrl": ".",
+    "paths": { "@/*": ["src/*"] }
+  },
+  "include": [
+    "src/bootstrap",
+    "src/application",
+    "src/domain",
+    "src/infrastructure",
+    "src/contracts",
+    "src/shared",
+    "src/main.ts",
+    "tests/**/*.test.ts"
+  ],
+  "exclude": ["src/presentation"]
+}
