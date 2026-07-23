@@ -6,9 +6,10 @@ import type {
   WarehouseFolder,
   WarehouseFolderId,
 } from './types.js';
+import { apiUrl } from './app-path.js';
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(path, {
+  const response = await fetch(apiUrl(path), {
     ...init,
     credentials: 'include',
     headers: {
@@ -97,7 +98,7 @@ export const api = {
   },
 
   contentUrl(fileId: string): string {
-    return `/api/files/${fileId}/content`;
+    return apiUrl(`/api/files/${fileId}/content`);
   },
 
   async listMoveTargets(
